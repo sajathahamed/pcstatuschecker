@@ -1,0 +1,62 @@
+{
+  "name": "pc-status-checker",
+  "version": "1.0.0",
+  "description": "Production-ready Windows hardware health monitor built with Electron",
+  "main": "src/main/main.js",
+  "author": "PC Status Checker Team",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "dist:win": "electron-builder --win nsis",
+    "pack": "electron-builder --dir",
+    "postinstall": "electron-builder install-app-deps",
+    "create:icon": "powershell -ExecutionPolicy Bypass -File ./scripts/create-icon.ps1"
+  },
+  "dependencies": {
+    "systeminformation": "^5.25.11"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.pcstatuschecker.desktop",
+    "productName": "PC Status Checker",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "extraResources": [
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PC Status Checker",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

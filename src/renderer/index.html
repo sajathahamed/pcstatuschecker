@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC Status Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-overlay"></div>
+  <header class="top-bar">
+    <div>
+      <h1>Hardware Health Monitor</h1>
+      <p id="systemName">Preparing system profile...</p>
+    </div>
+    <div class="actions">
+      <label class="toggle">
+        <input id="autoStartToggle" type="checkbox" />
+        <span>Auto-start with Windows</span>
+      </label>
+      <label class="toggle">
+        <input id="advancedToggle" type="checkbox" />
+        <span>Advanced diagnostics</span>
+      </label>
+      <span class="refresh-badge">Auto refresh: 2s</span>
+    </div>
+  </header>
+
+  <section id="globalDangerBanner" class="danger-banner hidden">
+    <div class="pulse"></div>
+    <strong>⚠ SYSTEM AT RISK</strong>
+    <span>Critical hardware issue detected. Immediate attention required.</span>
+  </section>
+
+  <main>
+    <section id="loadingState" class="loading-panel">
+      <div class="spinner"></div>
+      <h2>Scanning system health...</h2>
+      <p>Collecting CPU, RAM, disk, GPU, and battery telemetry.</p>
+    </section>
+
+    <section id="dashboard" class="dashboard hidden">
+      <article class="card" id="cardCpu">
+        <h3>CPU</h3>
+        <p class="status-line" id="cpuStatus">Status: --</p>
+        <div class="metric"><span>Usage</span><strong id="cpuUsage">--</strong></div>
+        <div class="metric"><span>Temperature</span><strong id="cpuTemp">--</strong></div>
+        <p class="message" id="cpuMessage">--</p>
+      </article>
+
+      <article class="card" id="cardRam">
+        <h3>RAM</h3>
+        <p class="status-line" id="ramStatus">Status: --</p>
+        <div class="metric"><span>Usage</span><strong id="ramUsage">--</strong></div>
+        <div class="metric"><span>Used</span><strong id="ramUsed">--</strong></div>
+        <p class="message" id="ramMessage">--</p>
+      </article>
+
+      <article class="card" id="cardLaptopThermal">
+        <h3>Laptop Thermal</h3>
+        <p class="status-line" id="laptopThermalStatus">Status: --</p>
+        <div class="metric"><span>Temperature</span><strong id="laptopTemp">--</strong></div>
+        <div class="metric"><span>Source</span><strong id="laptopTempSource">--</strong></div>
+        <p class="message" id="laptopThermalMessage">--</p>
+      </article>
+
+      <article class="card" id="cardDisk">
+        <h3>Disk</h3>
+        <p class="status-line" id="diskStatus">Status: --</p>
+        <div class="metric"><span>Primary Usage</span><strong id="diskUsage">--</strong></div>
+        <div class="metric"><span>SMART</span><strong id="diskSmart">--</strong></div>
+        <p class="message" id="diskMessage">--</p>
+      </article>
+
+      <article class="card" id="cardGpu">
+        <h3>GPU</h3>
+        <p class="status-line" id="gpuStatus">Status: --</p>
+        <div class="metric"><span>Usage</span><strong id="gpuUsage">--</strong></div>
+        <div class="metric"><span>Temperature</span><strong id="gpuTemp">--</strong></div>
+        <p class="message" id="gpuMessage">--</p>
+      </article>
+
+      <article class="card" id="cardBattery">
+        <h3>Battery</h3>
+        <p class="status-line" id="batteryStatus">Status: --</p>
+        <div class="metric"><span>Charge</span><strong id="batteryCharge">--</strong></div>
+        <div class="metric"><span>Health</span><strong id="batteryHealth">--</strong></div>
+        <p class="message" id="batteryMessage">--</p>
+      </article>
+
+      <article class="card wide" id="issuesCard">
+        <h3>Detected Issues</h3>
+        <ul id="issuesList">
+          <li>No issues detected yet.</li>
+        </ul>
+      </article>
+
+      <article class="card wide advanced-panel hidden" id="advancedPanel">
+        <h3>Advanced Diagnostics and Solutions</h3>
+        <p class="advanced-meta" id="advancedMeta">Analyzing trends...</p>
+        <div id="advancedList"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="lastUpdated">Last updated: --</span>
+    <span id="sensorSource">Sensor source: --</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
